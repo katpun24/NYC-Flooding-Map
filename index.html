@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="An interactive map of New York City’s projected 2080s coastal floodplain, with plain-language limits and home preparedness resources."
+    />
+    <title>Water Has Receipts</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #f0edfa;
+        color: #5e4c3c;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#map">Skip to map</a>
+    <div class="app">
+      <aside class="guide" id="guide">
+        <div class="guide-bar">
+          <p class="kicker">New York City · 2080s scenario</p>
+          <button type="button" id="guide-toggle" aria-expanded="true" aria-controls="guide-body">
+            Hide guide
+          </button>
+        </div>
+        <div class="guide-body" id="guide-body">
+          <header class="intro">
+            <h1>Water Has Receipts</h1>
+            <p class="subtitle">Explore how projected sea-level rise could reshape New York City.</p>
+            <p>
+              The blue area is the City’s published 2080s 100-year coastal floodplain. It shows where a
+              severe coastal flood could reach under a high-end sea-level rise scenario. It is a planning
+              picture of future exposure.
+            </p>
+            <button type="button" class="primary" id="explore-map">Explore the map</button>
+          </header>
+
+          <section class="read-first" aria-labelledby="read-first-title">
+            <h2 id="read-first-title">Read this first</h2>
+            <ul>
+              <li>This is a modeled future floodplain, not the year a specific home will flood.</li>
+              <li>
+                A 100-year floodplain is a statistical risk category. It does not mean flooding happens
+                only once every 100 years.
+              </li>
+              <li>
+                The polygon has no flood depth for each building, and it cannot by itself set the annual
+                probability of flooding at a particular property.
+              </li>
+              <li>
+                Coastal flooding and stormwater flooding are different hazards. This layer is the coastal
+                floodplain only.
+              </li>
+              <li>
+                The model depends on assumptions. It is an educational planning tool, not an official
+                property-level flood assessment.
+              </li>
+            </ul>
+          </section>
+
+          <section class="block" aria-labelledby="seeing-title">
+            <h2 id="seeing-title">What you are seeing</h2>
+            <p>
+              NYC Open Data describes this layer in these words: “This is the 100-Year Floodplain for the
+              2080s based on FEMA's Preliminary Work Map data and the New York Panel on Climate Change's
+              90th Percentile Projects for Sea-Level Rise (58 inches).”
+            </p>
+            <p>
+              That 58-inch figure is the New York City Panel on Climate Change 90th-percentile sea-level
+              rise projection used for this scenario. The published table contains the floodplain shape
+              and an id. It does not include water depth, a building inventory, or a chance of flooding
+              for an individual address.
+            </p>
+            <p>
+              A location inside the blue area, or beside it, is a geographic comparison with this mapped
+              layer. Proximity to the polygon does not determine a home’s risk.
+            </p>
+            <p id="load-summary" class="fine"></p>
+            <p class="fine">
+              The live file is GeoJSON without a separate coordinate-system tag. The map reads it as WGS
+              84 longitude, then latitude, and draws it only after the shape lands on New York City.
+              Coordinates are not swapped, and a failed download is never replaced with a sample polygon.
+            </p>
+          </section>
+
+          <section class="block" aria-labelledby="source-title">
+            <h2 id="source-title">Source and method</h2>
+            <p>
+              <a
+                href="https://data.cityofnewyork.us/Environment/Sea-Level-Rise-Maps-2080s-100-year-Floodplain-/ek8y-fsqz/about_data"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Sea Level Rise Maps (2080s 100-year Floodplain)</a
+              >
+              on NYC Open Data. Published by the Mayor’s Office of Climate and Environmental Justice
+              (MOCEJ), from work prepared with the CUNY Institute for Sustainable Cities and the New York
+              City Panel on Climate Change. The catalog points readers to the City’s disclaimer on the
+              dataset page.
+            </p>
+            <p>
+              Streets, place names, and flat building footprints come from
+              <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>,
+              <a href="https://openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a>,
+              and
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer"
+                >OpenStreetMap</a
+              >. The map can zoom, pan, rotate, and tilt. Reset view returns the camera to the floodplain’s
+              own bounds.
+            </p>
+            <p>
+              Building footprints stay flat. The free tiles provide an approximated drawing height and do
+              not identify which buildings have a recorded height, so this map does not extrude them or
+              treat those values as a city survey. Buildings are not shown as submerged, and the blue area
+              is not a water surface measured against a wall.
+            </p>
+            <p class="fine">
+              A 2100 comparison, an address search, and a stormwater layer are not in this prototype. Each
+              would need its own dataset and a plain account of its assumptions. This single polygon is
+              not animated into a timeline.
+            </p>
+            <p>
+              <a
+                href="https://experience.arcgis.com/experience/6a3da7b920f248af961554bdf01d668b/page/Climate-Change"
+                target="_blank"
+                rel="noopener noreferrer"
+                >MOCEJ climate context</a
+              >, linked from the dataset record.
+            </p>
+          </section>
+
+          <section class="block" aria-labelledby="prepare-title">
+            <h2 id="prepare-title">Prepare your home</h2>
+            <p class="fine">
+              These are general preparedness steps. They are not engineering instructions, and they do not
+              guarantee that a measure will prevent flooding or damage. A qualified professional and the
+              City’s official tools are the path for a specific building.
+            </p>
+
+            <h3>Prepare now</h3>
+            <ul>
+              <li>Learn the coastal flood hazards mapped for your neighborhood, and sign up for official alerts.</li>
+              <li>Keep important documents and essential supplies where you can reach them.</li>
+              <li>Learn evacuation routes and what the people in your household would need to leave or stay.</li>
+              <li>Write down insurance questions and review them with a qualified insurance provider.</li>
+            </ul>
+
+            <h3>Investigate during planned maintenance or renovation</h3>
+            <ul>
+              <li>
+                Ask qualified professionals about flood exposure, moisture, drainage, and flood-resistant
+                materials that fit the building.
+              </li>
+              <li>Learn where utilities and essential equipment sit, and how exposed those locations are.</li>
+              <li>Check the building codes, permits, and insurance requirements that apply before a change.</li>
+            </ul>
+
+            <h3>Seek a property-specific assessment</h3>
+            <ul>
+              <li>
+                Consult a qualified architect, engineer, or other appropriate professional before major
+                structural work or moving utilities.
+              </li>
+              <li>Use official flood-risk tools to look up a particular property.</li>
+              <li>
+                A step that suits one building can be wrong for another. This guide does not prescribe one
+                retrofit, or a year by which every home must be altered.
+              </li>
+            </ul>
+
+            <h3>Official resources</h3>
+            <ul class="links">
+              <li>
+                <a
+                  href="https://www.nyc.gov/site/planning/data-maps/flood-hazard-mapper.page"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >NYC Flood Hazard Mapper</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.nyc.gov/site/hpd/services-and-information/resiliency.page"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >NYC Housing Preservation and Development: resiliency</a
+                >
+              </li>
+              <li>
+                <a href="https://a858-nycnotify.nyc.gov/notifynyc/" target="_blank" rel="noopener noreferrer"
+                  >Notify NYC</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://data.cityofnewyork.us/Environment/Sea-Level-Rise-Maps-2080s-100-year-Floodplain-/ek8y-fsqz/about_data"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >NYC Open Data: 2080s 100-year floodplain</a
+                >
+              </li>
+            </ul>
+          </section>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <div id="map" class="map" tabindex="0" role="application" aria-label="Map of New York City. The blue overlay is the projected 2080s 100-year coastal floodplain."></div>
+        <div id="map-status" class="map-status" role="status" aria-live="polite" hidden></div>
+        <div class="map-toolbar">
+          <label class="switch">
+            <input id="overlay-toggle" type="checkbox" checked disabled />
+            <span>Floodplain overlay</span>
+          </label>
+          <button type="button" id="reset-view" disabled>Reset view</button>
+        </div>
+        <figure class="legend">
+          <figcaption class="legend-title">Legend</figcaption>
+          <div class="legend-row">
+            <span class="swatch" aria-hidden="true"></span>
+            <p>
+              <strong>2080s 100-year floodplain</strong>
+              <span>Projected coastal extent. Not a water depth.</span>
+            </p>
+          </div>
+          <p class="legend-source">
+            Source:
+            <a
+              href="https://data.cityofnewyork.us/Environment/Sea-Level-Rise-Maps-2080s-100-year-Floodplain-/ek8y-fsqz/about_data"
+              target="_blank"
+              rel="noopener noreferrer"
+              >NYC Open Data / MOCEJ</a
+            >
+          </p>
+        </figure>
+      </main>
+    </div>
+    <noscript>
+      <p class="noscript">JavaScript is required to load the NYC Open Data floodplain onto the map.</p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

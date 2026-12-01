@@ -1,0 +1,468 @@
+:root {
+  color-scheme: light;
+  --ink: #f0edfa;
+  --panel: #f0edfa;
+  --panel-raise: #f0edfa;
+  --text: #5e4c3c;
+  --muted: #5e4c3c;
+  --sand: #5e4c3c;
+  --line: rgba(94, 76, 60, 0.28);
+  --cyan: #5e4c3c;
+  --lilac: #8987ec;
+  --chartreuse: #c7cc10;
+  --flood: #598ffd;
+  --serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --sans: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+  --shadow: 0 12px 28px rgba(94, 76, 60, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--cyan);
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  color: var(--text);
+  background: var(--chartreuse);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 8;
+  background: var(--panel);
+  color: var(--text);
+  padding: 0.6rem 0.8rem;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.app {
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.app.is-collapsed {
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+}
+
+.guide {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  box-shadow: inset 6px 0 0 var(--lilac);
+}
+
+.guide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 8px;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--text);
+  background: var(--chartreuse);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.45rem;
+}
+
+.guide-bar button,
+.map-toolbar button,
+.status-card button,
+.primary {
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 2px;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+}
+
+.guide-bar button:hover,
+.map-toolbar button:hover,
+.status-card button:hover,
+.primary:hover {
+  border-color: var(--cyan);
+}
+
+.primary {
+  background: var(--chartreuse);
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.guide-body {
+  overflow: auto;
+  min-height: 0;
+  padding: 8px 22px 48px;
+}
+
+.app.is-collapsed .guide-body,
+.app.is-collapsed .kicker {
+  display: none;
+}
+
+.app.is-collapsed .guide-bar {
+  justify-content: center;
+  padding-inline: 8px;
+}
+
+.intro h1 {
+  margin: 8px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.subtitle {
+  margin: 0 0 12px;
+  color: var(--sand);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.intro p,
+.block p,
+.read-first li,
+.block li {
+  color: var(--muted);
+}
+
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+}
+
+h3 {
+  margin: 18px 0 6px;
+  font-size: 1.12rem;
+}
+
+.read-first,
+.block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+ul {
+  margin: 8px 0 0;
+  padding-left: 1.15rem;
+}
+
+li + li {
+  margin-top: 0.45rem;
+}
+
+.fine {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.links {
+  list-style: none;
+  padding-left: 0;
+}
+
+.links a {
+  display: inline-block;
+  padding: 0.15rem 0;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+/* MapLibre's own stylesheet sets the container to position:relative and
+   height:100%. Inside a grid track that height collapses, so the map is
+   pinned to the stage instead. */
+.stage > #map.maplibregl-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map:focus-visible {
+  outline-offset: -3px;
+}
+
+.map-toolbar {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: calc(100% - 76px);
+}
+
+.switch input {
+  accent-color: var(--flood);
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  background: rgba(240, 237, 250, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+}
+
+.map-toolbar button {
+  background: rgba(240, 237, 250, 0.94);
+  box-shadow: var(--shadow);
+}
+
+.map-toolbar button:disabled,
+.switch input:disabled + span {
+  opacity: 0.55;
+}
+
+.legend {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  bottom: 12px;
+  width: min(280px, calc(100% - 150px));
+  margin: 0;
+  padding: 12px 14px;
+  background: rgba(240, 237, 250, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+}
+
+.legend-title {
+  margin: 0 0 8px;
+  color: var(--text);
+  background: var(--chartreuse);
+  display: inline-block;
+  padding: 0.12rem 0.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  background: var(--flood);
+  border: 1px solid var(--lilac);
+}
+
+.legend-row p {
+  margin: 0;
+}
+
+.legend-row strong,
+.legend-row span {
+  display: block;
+}
+
+.legend-row span,
+.legend-source {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.legend-source {
+  margin: 10px 0 0;
+}
+
+.map-status {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  bottom: 148px;
+  width: min(360px, calc(100% - 24px));
+}
+
+.status-card {
+  padding: 14px 16px;
+  background: rgba(240, 237, 250, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+}
+
+.status-title {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.status-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.status-card button {
+  margin-top: 12px;
+}
+
+.maplibregl-map {
+  font-family: var(--sans);
+}
+
+.maplibregl-ctrl-top-right {
+  top: 8px;
+  right: 8px;
+}
+
+.maplibregl-ctrl-group {
+  background: rgba(240, 237, 250, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button {
+  width: 40px;
+  height: 40px;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--line);
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(240, 237, 250, 0.94);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--cyan);
+}
+
+.noscript {
+  padding: 16px;
+}
+
+@media (max-width: 820px) {
+  .app,
+  .app.is-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .app {
+    grid-template-rows: minmax(0, 1fr) clamp(12rem, 40dvh, 22rem);
+  }
+
+  .stage {
+    order: -1;
+  }
+
+  .app.is-collapsed {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .guide {
+    height: 100%;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .guide-body {
+    padding-bottom: 28px;
+  }
+
+  .intro h1 {
+    font-size: 2.3rem;
+  }
+
+  .map-status {
+    bottom: auto;
+    top: 68px;
+  }
+
+  .legend {
+    left: 8px;
+    bottom: 8px;
+    width: min(188px, 48%);
+    padding: 8px 10px;
+  }
+
+  .maplibregl-ctrl-bottom-right {
+    max-width: 48%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
